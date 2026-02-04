@@ -175,6 +175,7 @@ plt.xlabel("Training set size (number of points)")  # Label x-axis.
 plt.ylabel("Test R²")  # Label y-axis.
 plt.title("Learning curve: GPR test R² vs training set size")  # Add a descriptive title.
 plt.grid(True)  # Add a grid for readability.
+plt.savefig("fig1_learning_r2.png", dpi=200)
 
 # -------------------------------------------------------- #
 # 8) Plot 2: Error curve (RMSE vs training size)             #
@@ -186,6 +187,7 @@ plt.xlabel("Training set size (number of points)")  # Label x-axis.
 plt.ylabel("Test RMSE")  # Label y-axis.
 plt.title("Error curve: GPR test RMSE vs training set size")  # Add title.
 plt.grid(True)  # Add grid.
+plt.savefig("fig2_rmse.png", dpi=200)
 
 # -------------------------------------------------------- #
 # 9) Plot 3: Fitted function (true vs GP mean with CI)       #
@@ -207,6 +209,7 @@ plt.ylabel("y")  # Label y-axis.
 plt.title("GPR fit: true function, observations, predictive mean, and 95% interval")  # Title.
 plt.grid(True)  # Add grid.
 plt.legend(["True function", "GPR mean", "Train data", "Test data", "95% interval"])  # Add legend.
+plt.savefig("fig3_gpr_fit.png", dpi=200)
 
 # -------------------------------------------------------- #
 # 10) Plot 4: Bayesian optimisation progress (best y so far)  #
@@ -218,6 +221,7 @@ plt.xlabel("BO iteration")  # Label x-axis.
 plt.ylabel("Best observed objective value")  # Label y-axis.
 plt.title("Bayesian optimisation progress: best value vs iteration")  # Title.
 plt.grid(True)  # Add grid.
+plt.savefig("fig4_bo_progress.png", dpi=200)
 
 # -------------------------------------------------------- #
 # 11) Plot 5: Final BO surrogate and acquisition              #
@@ -238,6 +242,7 @@ plt.ylabel("Objective y")  # Label y-axis.
 plt.title("Final BO surrogate: true objective, posterior mean, and samples")  # Title.
 plt.grid(True)  # Add grid.
 plt.legend(["True objective", "Posterior mean", "95% interval", "BO samples"])  # Add legend.
+plt.savefig("fig5_bo_surrogate.png", dpi=200)
 
 plt.figure()  # Create a separate figure for acquisition function.
 plt.plot(x_grid, ucb_final, linewidth=2)  # Plot the UCB acquisition across the domain.
@@ -245,6 +250,7 @@ plt.xlabel("x")  # Label x-axis.
 plt.ylabel("UCB acquisition value")  # Label y-axis.
 plt.title("Final acquisition function (UCB)")  # Title.
 plt.grid(True)  # Add grid.
+plt.savefig("fig6_ucb.png", dpi=200)
 
 # -------------------------------------------------------- #
 # 12) Print final accuracy report                             #
@@ -263,5 +269,28 @@ print(f"x at best observed y: {float(X_bo[np.argmax(y_bo)][0]):.4f}")  # Print t
 # -------------------------------------------------------- #
 # 13) Show all figures                                        #
 # -------------------------------------------------------- #
+
+# Save numeric results for analysis
+np.savez(
+    "gpr_bo_results.npz",
+    train_sizes=train_sizes,
+    r2_curve=r2_curve,
+    rmse_curve=rmse_curve,
+    x_grid=x_grid,
+    y_grid_true=y_grid_true,
+    y_grid_mean=y_grid_mean,
+    y_grid_std=y_grid_std,
+    X_train=X_train,
+    y_train=y_train,
+    X_test=X_test,
+    y_test=y_test,
+    best_y_history=best_y_history,
+    selected_x_history=selected_x_history,
+    mu_final=mu_final,
+    std_final=std_final,
+    ucb_final=ucb_final,
+    X_bo=X_bo,
+    y_bo=y_bo,
+)
 
 plt.show()  # Render all plots to the screen.
